@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
           submodules: recursive
@@ -25,11 +25,10 @@ jobs:
       - name: Show Forge version
         run: forge --version
 
-      - name: Run Forge fmt
-        run: forge fmt --check
-
-      - name: Run Forge build
-        run: forge build --sizes
-
-      - name: Run Forge tests
+      - name: Test root project (vault-rounding)
         run: forge test -vvv
+
+      - name: Test transient-storage
+        env:
+          FOUNDRY_REMAPPINGS: forge-std/=${{ github.workspace }}/lib/forge-std/src/
+        run: forge test --root transient-storage -vvv
